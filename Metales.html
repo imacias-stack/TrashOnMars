@@ -1,0 +1,243 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recycle on Mars</title>
+    <link rel="stylesheet" href="Menu.css">
+</head>
+
+<body>
+   <div id="header">
+        <div id="logo">
+            <img src="MDT.png" alt="cargando" />
+        </div>
+        <div id="menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Desechos.html">Desechos</a></li>
+                <li>Reciclaje
+                    <ul>
+                        <li><a href = "Metales.html">Metales</a></li>
+                        <li><a href="Polimeros.html">Polimeros</a>
+                           
+                        </li>
+                    </ul>
+                </li>
+                <li><a href="Desechos.html">Simulacion</a></li>
+            </ul>
+        </div>
+    </div>
+       <br><br><h2>Metales</h2>
+
+  <section class="seccion-tres">
+    <div class="bloque">
+      <h2>Introduccion de la chatarra</h2>
+      <img src="img_008.webp" alt="cargando" />
+      <p> La chatarra de metales es introducida en el horno por medio de una puerta lateral. </p>
+    </div>
+
+    <div class="bloque">
+      <h2>Fundicion</h2>
+      <img src="img_009.PNG" alt="cargando" />
+      <p>Se llevan a cabo la combustión y fundición, tras la aplicacion de energia termica</p>
+    </div>
+    <div class="bloque">
+      <h2>Extraccion e los gases</h2>
+      <img src="img_009.PNG" alt="cargando" />
+      <p>Se utilizan los gases calientes obtenidos para la mejora de la eficiencia térmica y poder utilizar
+         este calor para otros procesos industriales </p>
+    </div>
+    <div class="bloque">
+      <h2>Recolección del metal liquido</h2>
+      <img src="img_009.PNG" alt="cargando" />
+      <p>Después del proceso de fusión, se extrae el metal líquido a través de una puerta por la parte inferior,
+         lo que permite vaciar este metal en recipientes o moldes para su posterior uso para herramientas. </p>
+    </div>
+  </section>
+          <div style="max-width: 800px; margin: 50px auto; padding: 0 20px;">
+    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;">
+        <h3 style="color: #2c5530; margin-bottom: 20px;">Proceso de Reciclaje</h3>
+        
+        <!-- Selector de Polímero -->
+        <div id="selectorPolimero" style="margin-bottom: 25px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 10px; border-left: 4px solid #4a7c59;">
+            <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #2c5530;">Selecciona el tipo de polímero a reciclar:</label>
+            <select id="tipoPolimero" style="width: 100%; padding: 10px; border: 2px solid #4a7c59; border-radius: 5px; font-size: 14px;">
+                <option value="">-- Selecciona un metal --</option>
+                <option value="Alum">Aluminio (Al)</option>
+                <option value="Cob">Cobre(Cu)</option>
+            </select>
+            <div id="infoPolimero" style="margin-top: 10px; font-size: 12px; color: #666; display: none;">
+                <span id="detallePolimero"></span>
+            </div>
+        </div>
+        
+        <!-- Contenedor de imágenes -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <!-- Imagen de inicio -->
+            <div id="imagenInicio" style="text-align: center; opacity: 1; transition: opacity 0.5s ease;">
+                <img src="img_011.webp" alt="Material de Inicio" 
+                     style="width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 2px solid #4a7c59;">
+                <p style="font-size: 12px; color: #666; margin-top: 5px;">Material Inicial</p>
+            </div>
+            
+            <!-- Flecha -->
+            <div style="font-size: 24px; color: #4a7c59;">➡️</div>
+            
+            <!-- Imagen de producto final -->
+            <div id="imagenFinal" style="text-align: center; opacity: 0.3; transition: opacity 0.5s ease;">
+                <img src="img_010.webp" alt="Producto Final" 
+                     style="width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 2px solid #cccccc;">
+                <p style="font-size: 12px; color: #ccc; margin-top: 5px;">Producto Final</p>
+                <div id="mensajeGas" style="font-size: 10px; color: #ff6b6b; margin-top: 5px; display: none;"></div>
+            </div>
+        </div>
+        
+        <button id="iniciarProceso" style="background: #4a7c59; color: white; border: none; padding: 15px 30px; font-size: 16px; border-radius: 25px; cursor: pointer; margin-bottom: 30px; font-weight: bold; opacity: 0.6;" disabled>
+            🚀 Iniciar Proceso de Reciclaje
+        </button>
+        
+        <div id="barraProgresoContainer" style="display: none;">
+            <div style="width: 100%; height: 25px; background: #e0e0e0; border-radius: 12px; margin: 20px 0; overflow: hidden;">
+                <div id="progresoFill" style="height: 100%; background: linear-gradient(90deg, #4a7c59, #6b8c42); border-radius: 12px; width: 0%; transition: width 0.5s ease;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <span style="font-size: 12px; color: #666; flex: 1; text-align: center;">Inicio</span>
+                <span style="font-size: 12px; color: #666; flex: 1; text-align: center;">Introduccion de chatarra</span>
+                <span style="font-size: 12px; color: #666; flex: 1; text-align: center;">Fundicion </span>
+                <span style="font-size: 12px; color: #666; flex: 1; text-align: center;">Sistema de recuperación de energía</span>
+                <span style="font-size: 12px; color: #666; flex: 1; text-align: center;">Recoleccion  de metal liquido</span>
+            </div>
+            <div id="estadoProceso" style="text-align: center; font-weight: bold; margin-top: 15px; color: #4a7c59;">
+                Selecciona un polímero para comenzar
+            </div>
+        </div>
+    </div>
+
+  </div>
+   <div style="text-align: center; margin: 50px 20px;">
+    <h3 style="color: #2c5530; margin-bottom: 20px;">Diagrama del Sistema de Reciclaje</h3>
+    <img src="img_006.png" alt="Diagrama del Sistema" 
+         style="width: 90%; max-width: 800px; border: 2px solid #4a7c59; border-radius: 10px;">
+  </div>
+    
+
+
+ 
+<br><br>
+    </body>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const iniciarBtn = document.getElementById('iniciarProceso');
+    const progresoContainer = document.getElementById('barraProgresoContainer');
+    const progresoFill = document.getElementById('progresoFill');
+    const estadoTexto = document.getElementById('estadoProceso');
+    const imagenInicio = document.getElementById('imagenInicio');
+    const imagenFinal = document.getElementById('imagenFinal');
+    const selectorPolimero = document.getElementById('tipoPolimero');
+    const infoPolimero = document.getElementById('infoPolimero');
+    const detallePolimero = document.getElementById('detallePolimero');
+
+    let progreso = 0;
+    let procesoActivo = false;
+    let polimeroSeleccionado = '';
+
+    // Información de polímeros y gases
+    const infoPolimeros = {
+        'Alum': { detalle: '🔸 Temperatura: 250-280°C '},
+        'Cob': { detalle: '🔸 Temperatura: 210-270°C '},
+       
+    };
+
+    // Evento para seleccionar polímero
+    selectorPolimero.addEventListener('change', function() {
+        polimeroSeleccionado = this.value;
+        
+        if (polimeroSeleccionado) {
+            // Mostrar información del polímero
+            detallePolimero.textContent = infoPolimeros[polimeroSeleccionado].detalle;
+            infoPolimero.style.display = 'block';
+            
+            // Habilitar botón
+            iniciarBtn.disabled = false;
+            iniciarBtn.style.opacity = '1';
+            estadoTexto.textContent = 'Listo para reciclar ' + selectorPolimero.options[selectorPolimero.selectedIndex].text;
+        } else {
+            // Deshabilitar botón
+            infoPolimero.style.display = 'none';
+            iniciarBtn.disabled = true;
+            iniciarBtn.style.opacity = '0.6';
+            estadoTexto.textContent = 'Selecciona un polímero para comenzar';
+        }
+    });
+
+    iniciarBtn.addEventListener('click', function() {
+        if (procesoActivo || !polimeroSeleccionado) return;
+
+        progresoContainer.style.display = 'block';
+        iniciarBtn.disabled = true;
+        iniciarBtn.textContent = '🔄 Procesando...';
+        procesoActivo = true;
+        progreso = 0;
+
+        // Ocultar mensaje de gas al inicio
+        mensajeGas.style.display = 'none';
+
+        // Resetear imágenes
+        imagenInicio.style.opacity = '1';
+        imagenFinal.style.opacity = '0.3';
+        imagenFinal.style.border = '2px solid #cccccc';
+        imagenFinal.querySelector('p').style.color = '#ccc';
+
+        const intervalo = setInterval(() => {
+            progreso += 1;
+            progresoFill.style.width = progreso + '%';
+
+            // Actualizar texto según progreso
+            if (progreso < 25) {
+                estadoTexto.textContent = '📦 Introduccion de la chatarra ' + selectorPolimero.options[selectorPolimero.selectedIndex].text + '...';
+            } else if (progreso < 50) {
+                estadoTexto.textContent = '⚙️ Fundiendo materiales...';
+            } else if (progreso < 75) {
+                estadoTexto.textContent = '🔥 Extraccion de los gases...';
+            } else if (progreso < 100) {
+                estadoTexto.textContent = '📦 Recoleccion del metal liquido...';
+                
+                // Cuando llega a extrusión, mostrar producto final y gas
+                if (progreso >= 80) {
+                    imagenFinal.style.opacity = '1';
+                    imagenFinal.style.border = '2px solid #6b8c42';
+                    imagenFinal.querySelector('p').style.color = '#666';
+                    
+                    // Mostrar mensaje de gas
+                    mensajeGas.textContent = infoPolimeros[polimeroSeleccionado].gas;
+                    mensajeGas.style.display = 'block';
+                }
+            }
+
+            if (progreso >= 100) {
+                clearInterval(intervalo);
+                setTimeout(() => {
+                    estadoTexto.textContent = '✅ ¡Proceso completado!';
+                    iniciarBtn.disabled = false;
+                    iniciarBtn.textContent = '🔄 Volver a Reciclar';
+                    iniciarBtn.style.opacity = '1';
+                    procesoActivo = false;
+                    
+                    // Asegurar que producto final esté completamente visible
+                    imagenFinal.style.opacity = '1';
+                    imagenFinal.style.border = '2px solid #6b8c42';
+                    imagenFinal.querySelector('p').style.color = '#666';
+                    
+                    // Mantener mensaje de gas visible
+                    mensajeGas.style.display = 'block';
+                }, 1000);
+            }
+        }, 40);
+    });
+});
+    </script>
+
+    </body>
+
+
+</html>
